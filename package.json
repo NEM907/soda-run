@@ -1,0 +1,29 @@
+{
+  "name": "soda-run",
+  "version": "1.0.0",
+  "description": "A pixel art runner with a soda delivery robot, a chiptune soundtrack and one very angry fridge.",
+  "private": true,
+  "author": "Nathan Martin",
+  "license": "MIT",
+  "keywords": [
+    "game",
+    "canvas",
+    "typescript",
+    "pixel-art",
+    "web-audio"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test": "npm run build && node --test",
+    "format:check": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}

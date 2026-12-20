@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- LICENSE -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#160f2d" />
+    <meta name="author" content="Nathan Martin" />
+    <title>Soda Run | Fridge Revenge</title>
+    <link id="favicon" rel="icon" href="data:," />
+    <!-- STYLE -->
+  </head>
+  <body>
+    <canvas id="city" aria-hidden="true"></canvas>
+    <main id="arcade" aria-label="Soda Run" data-mode="ready">
+      <div class="cabinet">
+        <header>
+          <h1>
+            <svg class="pad" viewBox="0 0 26 18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M4 1h18v2h2v4h1v4h1v5h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0v-5h1V7h1V3h2z"
+                fill="#926bff"
+              />
+              <path d="M4 1h18v2h2v4h1v7h-3v-1h-3v-2H7v2H4v1H1V7h1V3h2z" fill="#c2a4ff" />
+              <path d="M4 1h18v2H4zM2 3h2v4H2z" fill="#f0e7ff" />
+              <path d="M6 4h2v2h2v2H8v2H6V8H4V6h2z" fill="#291849" />
+              <path d="M16 7h3v3h-3z" fill="#fff052" />
+              <path d="M20 4h3v3h-3z" fill="#ff649d" />
+            </svg>
+            <span>Nem <b>Arcade</b></span>
+          </h1>
+          <div class="vent" aria-hidden="true"></div>
+          <div class="best" title="Best score on this device">
+            <svg viewBox="0 0 22 22" aria-hidden="true">
+              <path
+                fill="#ee922b"
+                d="M4 1h14v2h4v7h-2v2h-4v1h-2v3h3v2h2v3H3v-3h2v-2h3v-3H6v-1H2v-2H0V3h4ZM2 5v4h2V5Zm16 0v4h2V5Z"
+                fill-rule="evenodd"
+              />
+              <path
+                fill="#ffdb52"
+                d="M5 1h12v8h-2v2h-3v5h4v2H6v-2h4v-5H7V9H5ZM0 3h4v2H0Zm18 0h4v2h-4Z"
+              />
+              <path fill="#fffce5" d="M7 3h6v2H9v3H7Z" />
+            </svg>
+            <span>Best</span> <strong id="best">00000</strong>
+          </div>
+          <div class="tools">
+            <button id="hold" type="button" title="Pause (P)" aria-label="Pause game" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 4h5v16H5zm9 0h5v16h-5z" />
+              </svg>
+            </button>
+            <button
+              id="sound"
+              type="button"
+              title="Turn sound on"
+              aria-pressed="false"
+              aria-label="Sound"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z" />
+                <path class="off" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.3" />
+                <path
+                  class="on"
+                  d="M15 8q4 4 0 8m3-11q7 7 0 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
+            <button
+              id="expand"
+              type="button"
+              title="Full screen (F)"
+              aria-label="Full screen"
+              aria-pressed="false"
+              hidden
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path class="off" d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6" />
+                <path class="on" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6" />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <div class="bezel">
+          <canvas
+            id="screen"
+            width="960"
+            height="540"
+            tabindex="0"
+            aria-label="Soda Run. Jump twice and dash to beat the fridge."
+            aria-describedby="instructions keys"
+          >
+            Soda Run needs a browser with HTML canvas support.
+          </canvas>
+        </div>
+        <div class="deck">
+          <p id="instructions" role="status"></p>
+          <div class="controls">
+            <button id="again" type="button" hidden>Restart</button>
+            <button id="play" type="button" class="primary">Start run</button>
+            <button id="jump" type="button" class="control" hidden>Jump</button>
+            <button id="boost" type="button" class="control primary" hidden>Dash</button>
+            <button id="optionA" type="button" hidden></button>
+            <button id="optionB" type="button" class="primary" hidden></button>
+          </div>
+        </div>
+      </div>
+      <div id="keys">
+        <span><kbd>Space</kbd> Jump twice</span>
+        <span><kbd>Shift</kbd> Dash</span>
+        <span><kbd>P</kbd> Pause</span>
+      </div>
+      <p class="touch">Tap the screen twice to double jump.</p>
+    </main>
+    <!-- GAME -->
+  </body>
+</html>
